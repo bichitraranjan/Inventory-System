@@ -11,7 +11,7 @@ class BorrowerController extends Controller
 {
     public function index()
     {
-        $borrowers = Borrower::orderBy('status', 'DESC')->get();
+        $borrowers = Borrower::with(['item', 'department', 'user'])->orderBy('status', 'DESC')->get();
         return view('pages.borrower.index', compact('borrowers'));
     }
 
