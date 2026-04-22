@@ -34,7 +34,11 @@
                 <td>Unavailable</td>
                 @endif
                 <td>
-                    <a href="{{ route('item.destroy', ['id' => $item->id]) }}" class="btn btn-danger">Delete</a>
+                    <form action="{{ route('item.destroy', ['id' => $item->id]) }}" method="POST" class="d-inline">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this item?')">Delete</button>
+                    </form>
                     <a href="{{ route('item.showEdit' , ['id' => $item->id]) }}" class="btn btn-warning">Edit</a>
                 </td>
             </tr>

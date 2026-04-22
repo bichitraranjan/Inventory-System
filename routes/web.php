@@ -46,7 +46,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/', 'index');
         Route::get('/add', 'showAdd')->name('.showAdd');
         Route::post('/add', 'store')->name('.store');
-        Route::get('/{id}/delete', 'destroy')->name('.destroy');
+        Route::delete('/{id}/delete', 'destroy')->name('.destroy');
         Route::get('/{id}/edit', 'showEdit')->name('.showEdit');
         Route::post('/{id}/edit', 'update')->name('.update');
     });
@@ -56,7 +56,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/', 'index');
         Route::get('/add', 'showAdd')->name('.showAdd');
         Route::post('/add', 'store')->name('.store');
-        Route::get('/{id}/delete', 'destroy')->name('.destroy');
+        Route::delete('/{id}/delete', 'destroy')->name('.destroy');
         Route::get('/{id}/edit', 'showEdit')->name('.showEdit');
         Route::post('/{id}/edit', 'update')->name('.update');
     });
@@ -66,7 +66,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/', 'index');
         Route::get('/add', 'showAdd')->name('.showAdd');
         Route::post('/add', 'store')->name('.store');
-        Route::get('/{id}/delete', 'destroy')->name('.destroy');
+        Route::delete('/{id}/delete', 'destroy')->name('.destroy');
         Route::get('/{id}/edit', 'showEdit')->name('.showEdit');
         Route::post('/{id}/edit', 'update')->name('.update');
     });
@@ -76,7 +76,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/', 'index');
         Route::get('/add', 'showAdd')->name('.showAdd');
         Route::post('/add', 'store')->name('.store');
-        Route::get('/{id}/delete', 'destroy')->name('.destroy');
+        Route::delete('/{id}/delete', 'destroy')->name('.destroy');
         Route::get('/{id}/edit', 'showEdit')->name('.showEdit');
         Route::post('/{id}/edit', 'update')->name('.update');
     });
@@ -86,7 +86,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/', 'index');
         Route::get('/add', 'showAdd')->name('.showAdd');
         Route::post('/add', 'store')->name('.store');
-        Route::get('/{id}/delete', 'destroy')->name('.destroy');
+        Route::delete('/{id}/delete', 'destroy')->name('.destroy');
         Route::get('/{id}/edit', 'showEdit')->name('.showEdit');
         Route::post('/{id}/edit', 'update')->name('.update');
     });

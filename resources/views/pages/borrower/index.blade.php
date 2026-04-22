@@ -39,7 +39,11 @@
                 <td>{{ $borrower->department->name }}</td>
                 <td>{{ $borrower->user->name }}</td>
                 <td>
-                    <a href="{{ route('borrower.destroy', ['id' => $borrower->id]) }}" class="btn btn-danger">Delete</a>
+                    <form action="{{ route('borrower.destroy', ['id' => $borrower->id]) }}" method="POST" class="d-inline">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this borrower?')">Delete</button>
+                    </form>
                     <a href="{{ route('borrower.showEdit', ['id' => $borrower->id]) }}" class="btn btn-warning">Edit</a>
                 </td>
             </tr>

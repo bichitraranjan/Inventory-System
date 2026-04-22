@@ -24,7 +24,11 @@
                 <td>{{ $supplier->incharge_name }}</td>
                 <td>{{ $supplier->contact_number }}</td>
                 <td>
-                    <a href="{{ route('supplier.destroy', ['id'=>$supplier->id]) }}" class="btn btn-danger">Delete</a>
+                    <form action="{{ route('supplier.destroy', ['id' => $supplier->id]) }}" method="POST" class="d-inline">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this supplier?')">Delete</button>
+                    </form>
                     <a href="{{ route('supplier.showEdit', ['id'=>$supplier->id]) }}" class="btn btn-warning">Edit</a>
                 </td>
             </tr>

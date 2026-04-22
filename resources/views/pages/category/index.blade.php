@@ -20,7 +20,11 @@
                 <th scope="row">{{ $category->id }}</th>
                 <td>{{ $category->name }}</td>
                 <td>
-                    <a href="{{ route('category.destroy', ['id'=>$category->id]) }}" class="btn btn-danger">Delete</a>
+                    <form action="{{ route('category.destroy', ['id' => $category->id]) }}" method="POST" class="d-inline">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this category?')">Delete</button>
+                    </form>
                     <a href="{{ route('category.showEdit', ['id'=> $category->id]) }}" class="btn btn-warning">Edit</a>
                 </td>
             </tr>
