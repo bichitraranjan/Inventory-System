@@ -22,8 +22,11 @@
                 <td>{{ $department->name }}</td>
                 <td>Level {{ $department->location }}</td>
                 <td>
-                    <a href="{{ route('department.destroy', ['id' => $department->id]) }}"
-                        class="btn btn-danger">Delete</a>
+                    <form action="{{ route('department.destroy', ['id' => $department->id]) }}" method="POST" class="d-inline">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this department?')">Delete</button>
+                    </form>
                     <a href="{{ route('department.showEdit', ['id' => $department->id]) }}"
                         class="btn btn-warning">Edit</a>
                 </td>
