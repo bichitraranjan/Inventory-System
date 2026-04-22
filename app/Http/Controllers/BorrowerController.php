@@ -100,11 +100,7 @@ class BorrowerController extends Controller
     public function changeItemStatus($id)
     {
         $item = Item::find($id);
-        if ($item->status == 0) {
-            $item->status = 1;
-        } else {
-            $item->status = 0;
-        }
+        $item->status = $item->status == 0 ? 1 : 0;
 
         $item->save();
     }
